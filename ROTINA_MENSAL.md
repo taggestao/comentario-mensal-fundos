@@ -52,6 +52,7 @@ lido de dentro do PDF.
 | BNY Multi-Sector Credit Income | Factsheet, Commentary | FE fundinfo (digital.feprecisionplus.com, links fixos) | `coletar.bat` |
 | Neuberger Corporate Hybrid Bond (USD I Acc na tabela) | Fact Sheet (USD A Acc), Manager Commentary | nb.com (tem checagem anti-robô) | `coletar.bat`; se der erro, salvar à mão em `Neuberger Berman\Neuberger Berman Corporate Hybrid\Institucional` |
 | JPMorgan Global High Yield Bond (A acc USD) | Fact Sheet | am.jpmorgan.com (API de dados do fundo) | `coletar.bat` |
+| Janus Henderson USD AAA CLO Active Core UCITS ETF (USD Acc, LU2994520851) | Fact Sheet | janushenderson.com | **manual** (salvar em `Janus Henderson Investors\JH CLO AAA`) |
 | | Commentary | e-mail "Early Commentary for Global HY fund and ETF" (texto no corpo) | Apps Script (salva o e-mail em PDF) |
 
 ### E-mails monitorados pelo Apps Script
