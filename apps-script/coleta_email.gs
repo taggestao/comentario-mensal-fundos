@@ -91,7 +91,8 @@ const REGRAS = [
   // comentário no corpo do e-mail (sem anexo): o texto do e-mail é salvo em PDF; mês = anterior ao do e-mail
   {
     nome: 'JPM Global High Yield – Early Commentary',
-    busca: 'subject:"Early Commentary for Global HY"',
+    // o assunto já veio como "Early Commentary for Global HY fund and ETF" (out/2026) e "JP Morgan Global HY" (nov/2026)
+    busca: '(subject:"Early Commentary for Global HY" OR subject:"JP Morgan Global HY") -subject:Alternativos',
     pasta: PASTAS.jpmHy,
     corpo: mes => `JPM Global High Yield Bond Fund - ${mes} - Commentary.pdf`,
   },

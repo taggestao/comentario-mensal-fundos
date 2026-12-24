@@ -103,8 +103,7 @@ def trocar_tabela(arquivos, xlsx):
     d = re.sub(r'(<wp:extent cx="\d+" cy=")\d+', rf'\g<1>{cy}', m.group())
     d = re.sub(r'(<a:ext cx="\d+" cy=")\d+', rf'\g<1>{cy}', d)
     arquivos['word/document.xml'] = (xml[:m.start()] + d + xml[m.end():]).encode()
-    datas = {tabela_resultados.fmt(l[6]) for l in linhas if l[6] is not None and not isinstance(l[6], str)}
-    return ', '.join(sorted(datas))
+    return ', '.join(tabela_resultados.datas_retorno(cab, linhas))
 
 
 def trocar_mes(arquivos, mes):
