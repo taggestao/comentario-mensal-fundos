@@ -46,6 +46,16 @@ def ler(caminho):
     return [periodos[j] for j in manter], [cab[j] for j in manter], corpo
 
 
+def coluna_data(cab):
+    """Índice da coluna "Return Date (Mo-End)" (a posição muda conforme as colunas que a equipe deixa)."""
+    return next(j for j, c in enumerate(cab) if c and 'Return Date' in c)
+
+
+def datas_retorno(cab, corpo):
+    j = coluna_data(cab)
+    return sorted({fmt(l[j]) for l in corpo if isinstance(l[j], (datetime.date, datetime.datetime))})
+
+
 def cor(v, vmin, vmed, vmax):
     if v <= vmed:
         a, b, t = CORES[0], CORES[1], 0 if vmed == vmin else (v - vmin) / (vmed - vmin)
@@ -76,6 +86,7 @@ def desenhar(periodos, cab, corpo, saida):
     f = {k: ImageFont.truetype(FONTES + arq, pt(6.5)) for k, arq in
          (('n', 'LiberationSans-Regular.ttf'), ('b', 'LiberationSans-Bold.ttf'), ('i', 'LiberationSans-Italic.ttf'))}
     num = [j for j, p in enumerate(periodos) if p]
+    j_data = coluna_data(cab)
     largura = lambda t, fonte: f[fonte].getlength(t)
     # largura de cada coluna pelo maior texto
     ws = []
@@ -100,7 +111,7 @@ def desenhar(periodos, cab, corpo, saida):
             faixas[j] = (min(vals), mediana(vals), max(vals))
 
     def texto(j, y, t, fonte='n', h=alt, direita=None):
-        direita = j in num or j == len(cab) - 1 or j == 6 if direita is None else direita
+        direita = j in num or j == len(cab) - 1 or j == j_data if direita is None else direita
         tw = largura(t, fonte)
         x = xs[j + 1] - pt(3) - tw if direita else xs[j] + pt(3)
         d.text((x, y + (h - pt(6.5)) / 2 - pt(1)), t, font=f[fonte], fill='black')
@@ -140,6 +151,5 @@ def desenhar(periodos, cab, corpo, saida):
 
 if __name__ == '__main__':
     periodos, cab, corpo = ler(sys.argv[1])
-    datas = {l[6] for l in corpo if isinstance(l[6], datetime.datetime)}
-    print('linhas:', len(corpo), '| data de retorno:', ', '.join(sorted(fmt(x) for x in datas)))
+    print('linhas:', len(corpo), '| data de retorno:', ', '.join(datas_retorno(cab, corpo)))
     print('tamanho:', desenhar(periodos, cab, corpo, sys.argv[2]))
